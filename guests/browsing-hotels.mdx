@@ -1,0 +1,65 @@
+---
+title: "Browsing Hotels"
+description: "Search, filter, and sort hotels to find the perfect stay"
+---
+
+The ViniHotel home page shows every available hotel and gives you a search bar, a sort selector, and a Filters panel to narrow results in real time.
+
+## Search bar
+
+The search bar matches against a hotel's name, location, and description. As you type, the results update immediately — for example, typing "Madrid" returns only hotels in Madrid, and typing "spa" surfaces hotels whose descriptions mention a spa.
+
+## Sort options
+
+Use the sort dropdown to change the order of results. The default is **Best rated**, which sorts hotels from highest to lowest star rating. You can also select:
+
+- **Price ascending** — lowest starting room price first
+- **Price descending** — highest starting room price first
+
+## Filters panel
+
+Click the **Filters** button to open the Filters side panel. A badge on the button shows the total number of active filters (price range + room type + each selected amenity counts as one).
+
+<AccordionGroup>
+  <Accordion title="Price range">
+    Choose a bracket based on a hotel's lowest available room price:
+
+    | Option | Range |
+    |--------|-------|
+    | All | No price filter (default) |
+    | Under $150 | Starting price below $150/night |
+    | $150–$300 | Starting price between $150 and $300/night |
+    | Over $300 | Starting price above $300/night |
+  </Accordion>
+
+  <Accordion title="Room type">
+    Filter to hotels that have at least one room of the selected type. Available types are derived from the rooms currently loaded in the platform — for example, **Individual**, **Doble**, and **Suite**. Select **All** to remove the type filter.
+  </Accordion>
+
+  <Accordion title="Amenities">
+    A scrollable checklist of every amenity offered across all hotels (for example, WiFi Gratis, Spa, Piscina, Gym, Playa Privada). You can select multiple amenities; only hotels that offer **every** selected amenity are shown.
+  </Accordion>
+</AccordionGroup>
+
+To reset all active filters, click **Clear filters** at the bottom of the panel (or the inline **Clear filters** link that appears when no hotels match).
+
+## Hotel cards
+
+Each result is shown as a card containing:
+
+- Hotel photo
+- Hotel name and star rating
+- Location
+- Description (truncated to two lines)
+- Up to three amenity badges
+- Starting price (lowest room price across that hotel's rooms)
+
+Click the hotel photo, the hotel name, or the **Ver detalles** button to open the [hotel detail page](/guests/hotel-detail).
+
+<Tip>
+  Clicking an amenity badge on a card instantly adds that amenity to your active filters, making it easy to find other hotels offering the same feature without opening the Filters panel.
+</Tip>
+
+## What the result count means
+
+Above the grid, ViniHotel displays how many hotels matched your current search and filters (for example, "3 hoteles encontrados"). If no hotels match, the grid is replaced by a message with a **Clear filters** link.

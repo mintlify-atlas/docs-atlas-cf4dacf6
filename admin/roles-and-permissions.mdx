@@ -1,0 +1,90 @@
+---
+title: "Roles and Permissions"
+description: "Understanding user roles and what each role can access in ViniHotel"
+---
+
+ViniHotel uses three roles to control access: `customer`, `staff`, and `admin`. Every authenticated user has exactly one role, and each role inherits all permissions of the role below it.
+
+<Note>
+  Customers self-register and are always assigned the `customer` role automatically. `staff` and `admin` accounts must be pre-created by an existing admin through the Staff Management page — users cannot self-register into these roles.
+</Note>
+
+## Roles overview
+
+<Columns cols={3}>
+  <Card title="Customer" icon="user">
+    The default role for all self-registered users. Can browse hotels, make bookings, and manage their own account.
+  </Card>
+  <Card title="Staff" icon="id-badge">
+    Includes all customer permissions, plus access to operational tools: booking management and housekeeping.
+  </Card>
+  <Card title="Admin" icon="shield">
+    Full access. Includes all staff permissions, plus hotel management, staff management, and reports.
+  </Card>
+</Columns>
+
+## Permissions by route
+
+The table below maps each protected route to the roles that can access it. Unauthenticated users are redirected to `/login`. Authenticated users without the required role are redirected to `/`.
+
+| Route | Customer | Staff | Admin |
+|---|:---:|:---:|:---:|
+| `/` — Browse hotels | Yes | Yes | Yes |
+| `/hotel/:id` — Hotel detail | Yes | Yes | Yes |
+| `/payment` — Make a booking | Yes | Yes | Yes |
+| `/booking-confirmation` — Booking confirmation | Yes | Yes | Yes |
+| `/my-bookings` — My bookings | Yes | Yes | Yes |
+| `/profile` — Account profile | Yes | Yes | Yes |
+| `/bookings` — Booking management | No | Yes | Yes |
+| `/housekeeping` — Housekeeping | No | Yes | Yes |
+| `/hotels` — Hotel management | No | No | Yes |
+| `/staff` — Staff management | No | No | Yes |
+| `/reports` — Reports | No | No | Yes |
+
+## Role details
+
+<AccordionGroup>
+  <Accordion title="Customer" icon="user" defaultOpen={false}>
+    The `customer` role is automatically assigned when a user registers via the sign-up form. Customers can:
+
+    - Browse the hotel listings on the home page
+    - View hotel detail pages and available rooms
+    - Complete the booking and payment flow
+    - View their booking confirmation
+    - Track all their bookings at `/my-bookings`
+    - View invoices associated with their bookings
+    - Update their profile information at `/profile`
+
+    Customers cannot access any staff or administrative pages. Attempting to navigate to `/bookings`, `/housekeeping`, `/hotels`, `/staff`, or `/reports` redirects them to the home page.
+  </Accordion>
+
+  <Accordion title="Staff" icon="id-badge" defaultOpen={false}>
+    The `staff` role is assigned to operational employees such as receptionists and housekeeping personnel. In addition to all customer permissions, staff members can:
+
+    - Manage all guest bookings at `/bookings` — view, update status, check guests in and out
+    - Manage room cleaning tasks and room status at `/housekeeping`
+
+    Staff accounts cannot access hotel configuration, staff account management, or reports. Those routes require the `admin` role.
+  </Accordion>
+
+  <Accordion title="Admin" icon="shield" defaultOpen={false}>
+    The `admin` role is assigned to managers and administrators. In addition to all staff permissions, admins can:
+
+    - Create, update, and remove hotel listings at `/hotels`
+    - Manage staff accounts and their assignments at `/staff`
+    - View operational and financial reports at `/reports`
+
+    Admins have unrestricted access to every route in the application.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<Columns cols={2}>
+  <Card title="Test accounts" icon="flask" href="/admin/test-accounts">
+    Pre-configured credentials for testing each role in development and demo environments.
+  </Card>
+  <Card title="Staff management" icon="users" href="/admin/staff-management">
+    How to create and manage staff and admin accounts from the admin panel.
+  </Card>
+</Columns>

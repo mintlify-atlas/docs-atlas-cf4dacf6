@@ -1,0 +1,65 @@
+---
+title: "Your Account"
+description: "Manage your profile, personal details, and account settings"
+---
+
+The **Your Account** page (`/profile`) is where you view and update your personal information, review your booking history, and access your invoices.
+
+<Note>
+  ViniHotel stores all profile data in your browser's local storage. Your information is not synced across devices or browsers.
+</Note>
+
+## Profile fields
+
+Your profile contains the following fields:
+
+| Field | Editable | Notes |
+|---|:---:|---|
+| Full name | Yes | Displayed throughout the platform |
+| Email | No | Your login identifier — cannot be changed |
+| Phone | Yes | |
+| Address | Yes | Street, number, city, and country |
+| Date of birth | Yes | |
+| Nationality | Yes | |
+| Document ID | Yes | Passport or national ID number |
+
+Your email address is your login identifier. It is always shown as read-only and cannot be updated from this page.
+
+## How to update your profile
+
+<Steps>
+  <Step title="Open your profile">
+    Click your account menu and select **Mi Perfil**, or navigate directly to `/profile`. The **Datos Personales** tab is shown by default.
+  </Step>
+  <Step title="Enter edit mode">
+    Click **Editar Perfil** in the top-right corner of the Personal Information card. All editable fields become active.
+  </Step>
+  <Step title="Update your details">
+    Edit any of the following fields: full name, phone, address, date of birth, nationality, or document ID. The email field remains disabled during editing.
+  </Step>
+  <Step title="Save your changes">
+    Click **Guardar Cambios**. Your updated profile is saved to local storage and the form returns to read-only view.
+  </Step>
+</Steps>
+
+## Bookings and invoices on your profile
+
+In addition to personal details, your profile page includes two other tabs:
+
+- **Historial de Reservas** — shows a summary of all bookings associated with your account, including hotel name, room, dates, guest count, total price, booking status, and payment status.
+- **Facturas** — lists all invoices generated for your bookings. Click **Ver Factura** on any row to open the full invoice detail. See [Invoices](/guests/invoices) for a breakdown of invoice fields.
+
+## Signing out
+
+To sign out, click the **Cerrar Sesión** button in the navigation. This removes your session from local storage and redirects you to the login page. Any profile data you have saved remains stored locally for the next time you sign in.
+
+## Related pages
+
+<Columns cols={2}>
+  <Card title="My Bookings" icon="calendar" href="/guests/my-bookings">
+    View and manage all your hotel reservations in one place.
+  </Card>
+  <Card title="Invoices" icon="file-text" href="/guests/invoices">
+    View the full details of invoices generated for your bookings.
+  </Card>
+</Columns>

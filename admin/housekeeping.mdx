@@ -1,0 +1,109 @@
+---
+title: "Housekeeping"
+description: "Track and update room cleaning and maintenance status across all properties"
+---
+
+The Housekeeping page (`/housekeeping`) is accessible to users with the **staff** or **admin** role. It provides a real-time dashboard of every room across all hotels, with controls to update room statuses and add new rooms directly.
+
+## Status dashboard
+
+Four summary cards at the top of the page show a live count and percentage of rooms in each status:
+
+| Status | Color | Description |
+|---|---|---|
+| `available` | Green | Room is clean and ready for guests |
+| `occupied` | Blue | Room is currently in use by a guest |
+| `cleaning` | Yellow | Room requires cleaning before it can be used |
+| `maintenance` | Red | Room is out of service |
+
+## Room status reference
+
+<AccordionGroup>
+  <Accordion title="Available">
+    The room is clean, unoccupied, and ready to be booked or assigned. This is the default status when a new room is created. Staff should set a room to `available` after cleaning is complete.
+  </Accordion>
+  <Accordion title="Occupied">
+    A guest is currently staying in the room. This status is set automatically when a staff member performs a **check-in** in Booking Management. It can also be set manually from this page.
+  </Accordion>
+  <Accordion title="Cleaning">
+    The room needs to be serviced. This status is set automatically when a staff member performs a **check-out** in Booking Management. Housekeeping staff should update the status to `available` once cleaning is complete.
+  </Accordion>
+  <Accordion title="Maintenance">
+    The room has a maintenance issue and is out of service. Set this status manually to prevent the room from appearing available to guests. Update to `available` once the issue is resolved.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  When a guest checks out in Booking Management, the room's `roomStatus` is automatically set to `cleaning`. Housekeeping staff should monitor the Cleaning count on this dashboard and update rooms to `available` once serviced.
+</Tip>
+
+## Filtering and searching
+
+Use the search bar and status dropdown to find specific rooms:
+
+- **Search by name** — filters rooms by room name across all hotels
+- **Status filter** — limits the view to rooms in a single status (`available`, `occupied`, `cleaning`, `maintenance`, or all)
+
+Both filters apply simultaneously. Rooms are grouped by hotel, and hotels with no matching rooms are hidden from the list.
+
+## Updating a room's status
+
+Each room card displays the room name, the time the status was last updated, the current status badge, and four action buttons — one for each possible status.
+
+To change a room's status:
+
+1. Locate the room card under the relevant hotel section.
+2. Click the button corresponding to the new status: **Disponible**, **Ocupado**, **Limpieza**, or **Mantenimiento**.
+3. The status badge and card border update immediately. The `lastUpdated` timestamp is refreshed to the current time.
+4. Changes are saved to `localStorage` under `vinihotel_rooms`.
+
+The active status button appears in filled (default) style; inactive buttons appear as outlines.
+
+## Adding a new room
+
+New rooms can be added directly from the Housekeeping page without navigating to Hotel Management.
+
+Fill in the add-room form at the top of the page:
+
+| Field | Type | Notes |
+|---|---|---|
+| Hotel | Select | Choose from the list of all hotels loaded from `localStorage` |
+| Room name | Text | Display name for the room (e.g., `Habitación 201`). Defaults to `Habitación <id>` if left blank |
+| Type | Text | Room category (e.g., `Doble`, `Suite`, `Individual`) |
+| Price | Number | Nightly rate in USD |
+| Capacity | Number | Maximum number of guests |
+| Available | Number | Number of available units |
+
+Click **Agregar habitación** to save. The new room is:
+
+- Added to the room list under the selected hotel
+- Given a unique ID based on the current timestamp (`r<timestamp>`)
+- Assigned a default image and amenities (`Cama King`, `WiFi`)
+- Set to `available` status immediately
+- Saved to `localStorage` under `vinihotel_rooms`
+
+<Note>
+  Rooms added here are immediately visible to guests on the public hotel detail page. If the room is not yet ready, update its status to `maintenance` after creation.
+</Note>
+
+## Relationship to booking operations
+
+Room statuses in the Housekeeping panel are linked to booking check-in and check-out actions performed in Booking Management:
+
+| Booking action | Automatic room status change |
+|---|---|
+| Check-in | `roomStatus` on the booking set to `occupied` |
+| Check-out | `roomStatus` on the booking set to `cleaning` |
+
+The `roomStatus` field on a `Booking` record reflects the room state at the time of the last action. Housekeeping staff must manually update the room's status on this page to complete the workflow (e.g., changing a room from `cleaning` to `available` after servicing).
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Booking Management" icon="calendar" href="/admin/booking-management">
+    Perform check-in and check-out operations that automatically update room statuses.
+  </Card>
+  <Card title="Hotel Management" icon="building-2" href="/admin/hotel-management">
+    Add and edit hotels and manage rooms from the hotel administration panel.
+  </Card>
+</CardGroup>

@@ -1,0 +1,71 @@
+---
+title: "Test Accounts"
+description: "Pre-configured accounts for testing all roles in ViniHotel"
+---
+
+ViniHotel ships with pre-seeded test accounts covering all three roles. Use these credentials to explore the application without creating new users.
+
+<Warning>
+  These credentials are for development and demo purposes only. Do not use them in a production environment or expose them to end users.
+</Warning>
+
+<Note>
+  Test accounts are pre-seeded into the application and cannot be deleted. They take priority during login — you cannot register a new account using any of the email addresses listed below.
+</Note>
+
+## Customer accounts
+
+Customers can browse hotels, make bookings, view their bookings and invoices, and manage their profile.
+
+| Name | Email | Password | Description |
+|---|---|---|---|
+| Carlos Mendoza | `cliente@ejemplo.com` | `cliente123` | Regular customer |
+| María García | `maria@ejemplo.com` | `maria123` | Frequent customer |
+| Pedro López | `pedro@ejemplo.com` | `pedro123` | New customer |
+
+## Staff accounts
+
+Staff members have all customer permissions plus access to booking management (`/bookings`) and housekeeping (`/housekeeping`).
+
+| Name | Email | Password | Description |
+|---|---|---|---|
+| Ana Rodríguez | `staff@vinihotel.com` | `staff123` | Receptionist — manages bookings and housekeeping |
+| Luis Martínez | `recepcion@vinihotel.com` | `recepcion123` | Front desk personnel |
+
+## Admin accounts
+
+<Tip>
+  Use `admin@vinihotel.com` to explore all features at once. Admin accounts have unrestricted access to every route, including hotel management, staff management, reports, bookings, and housekeeping.
+</Tip>
+
+Admins have full access: all staff permissions plus hotel management (`/hotels`), staff management (`/staff`), and reports (`/reports`).
+
+| Name | Email | Password | Description |
+|---|---|---|---|
+| Roberto Administrador | `admin@vinihotel.com` | `admin123` | Primary administrator — full access |
+| Sofia Gerente | `gerente@vinihotel.com` | `gerente123` | General manager |
+
+## What each role can access
+
+| Route | Customer | Staff | Admin |
+|---|:---:|:---:|:---:|
+| Browse hotels (`/`) | Yes | Yes | Yes |
+| Hotel detail, payment, confirmation | Yes | Yes | Yes |
+| My bookings (`/my-bookings`) | Yes | Yes | Yes |
+| Profile (`/profile`) | Yes | Yes | Yes |
+| Booking management (`/bookings`) | No | Yes | Yes |
+| Housekeeping (`/housekeeping`) | No | Yes | Yes |
+| Hotel management (`/hotels`) | No | No | Yes |
+| Staff management (`/staff`) | No | No | Yes |
+| Reports (`/reports`) | No | No | Yes |
+
+## Related pages
+
+<Columns cols={2}>
+  <Card title="Roles and permissions" icon="shield" href="/admin/roles-and-permissions">
+    Full breakdown of what each role can access and how role enforcement works.
+  </Card>
+  <Card title="Staff management" icon="users" href="/admin/staff-management">
+    Create and manage staff and admin accounts from the admin panel.
+  </Card>
+</Columns>

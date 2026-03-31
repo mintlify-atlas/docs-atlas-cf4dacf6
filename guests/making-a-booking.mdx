@@ -1,0 +1,57 @@
+---
+title: "Making a Booking"
+description: "Reserve a room with your preferred dates and guest details"
+---
+
+After clicking **Reservar Ahora** on a room card, a booking dialog opens. Complete all fields and click **Confirm Reservation** to proceed to payment.
+
+<Tip>
+  Your full name and email address are pre-filled from your account profile. You can edit them before confirming if you are booking on behalf of someone else.
+</Tip>
+
+<Steps>
+  <Step title="Select your check-in date">
+    Click the **Check-in date** field and pick your arrival date from the date picker. Only today's date or future dates are selectable — past dates are disabled.
+  </Step>
+
+  <Step title="Select your check-out date">
+    Click the **Check-out date** field. The earliest selectable date is automatically set to your check-in date, preventing invalid ranges. You must choose a date that is after your check-in date.
+  </Step>
+
+  <Step title="Set the number of guests">
+    Enter the number of guests in the **Number of guests** field. The minimum value is 1 and the maximum is the room's stated capacity (for example, 3 for a Suite Ejecutiva with a capacity of 3).
+  </Step>
+
+  <Step title="Confirm guest name">
+    The **Full name** field is pre-filled with the name on your account. Update it if needed. This name is used on the booking record and the generated invoice.
+  </Step>
+
+  <Step title="Confirm guest email">
+    The **Email** field is pre-filled with your account email address. This address receives the booking confirmation and is used to identify your bookings in My Bookings.
+  </Step>
+
+  <Step title="Review the price calculation">
+    Once both dates are selected, a price summary appears below the email field showing:
+
+    - Number of nights × price per night
+    - Total cost in USD
+
+    For example, 3 nights in a room priced at $150/night shows **3 noche(s) × $150 = $450**.
+  </Step>
+
+  <Step title="Click Confirm Reservation">
+    Click **Confirmar Reserva** to proceed to the payment page. The button is disabled until check-in date, check-out date, guest name, and guest email are all filled in.
+  </Step>
+</Steps>
+
+## Validation rules
+
+| Field | Rule |
+|-------|------|
+| Check-in date | Required. Must be today or a future date. |
+| Check-out date | Required. Must be after the check-in date. |
+| Number of guests | Minimum 1. Cannot exceed the room's capacity. |
+| Guest name | Required. |
+| Guest email | Required. |
+
+If any required field is empty, the **Confirmar Reserva** button remains disabled and you cannot proceed to payment.

@@ -1,0 +1,128 @@
+---
+title: "Staff Management"
+description: "Add, edit, and manage staff members across your hotel properties"
+---
+
+The Staff Management page is available at `/staff` and is accessible to users with the `admin` role only. It provides a full list of all staff members across every hotel in the chain, along with tools to add, edit, and remove them.
+
+<Note>
+  Staff members assigned to a hotel appear in that hotel's staff list. Assigning a new staff member to a hotel immediately associates them with that property throughout the platform.
+</Note>
+
+## Staff overview
+
+The top of the page displays three summary cards:
+
+| Card | Description |
+|---|---|
+| **Total staff** | Total number of staff members in the system |
+| **Active staff** | Count of members with `status: "active"` |
+| **Inactive staff** | Count of members with `status: "inactive"` |
+
+## Searching and filtering
+
+The staff list supports three controls to narrow down the results:
+
+- **Search** — Filters by name, position, or email address (case-insensitive, partial match).
+- **Filter by hotel** — Shows only staff assigned to a selected hotel. Defaults to all hotels.
+- **Filter by status** — Shows only `active` or `inactive` staff. Defaults to all statuses.
+
+All three filters apply simultaneously. The table updates in real time as you type or change selections.
+
+## Staff member fields
+
+Each staff member record contains the following fields:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `string` | Unique identifier, auto-generated (e.g. `s1`, `s2`). |
+| `name` | `string` | Full name of the staff member (e.g. `María González`). |
+| `position` | `string` | Job title or role description (e.g. `Recepcionista`, `Gerente General`). |
+| `hotelId` | `string` | ID of the hotel this staff member is assigned to. |
+| `hotelName` | `string` | Display name of the assigned hotel, resolved automatically on save. |
+| `email` | `string` | Work email address (e.g. `maria.gonzalez@royalpalace.com`). |
+| `phone` | `string` | Contact phone number. Optional — can be left blank. |
+| `status` | `"active"` \| `"inactive"` | Whether the staff member is currently active. Defaults to `"active"`. |
+| `hireDate` | `string` | Date hired, in `YYYY-MM-DD` format. Defaults to today's date. |
+| `role` | `"admin"` \| `"receptionist"` \| `"manager"` \| `"housekeeping"` | The staff member's functional role in the system. |
+| `permissions` | `string[]` | Array of permission strings associated with the staff member. |
+
+<Info>
+  The `name`, `position`, `hotelId`, and `email` fields are required when creating a new staff member. The `phone` field is optional. The `hireDate` defaults to today if not specified.
+</Info>
+
+## Staff roles
+
+The `role` field describes a staff member's function in the hotel operation:
+
+<AccordionGroup>
+  <Accordion title="admin" icon="shield">
+    Full platform access. Can manage hotels, staff, bookings, and view reports. Corresponds to the `admin` user role.
+  </Accordion>
+  <Accordion title="manager" icon="briefcase">
+    Property-level management responsibilities. Typically oversees hotel operations and staff at a specific location.
+  </Accordion>
+  <Accordion title="receptionist" icon="bell-concierge">
+    Front-of-house operations. Handles guest check-in, check-out, and booking management through the `/bookings` page.
+  </Accordion>
+  <Accordion title="housekeeping" icon="broom">
+    Responsible for room cleaning and maintenance tasks managed through the `/housekeeping` page.
+  </Accordion>
+</AccordionGroup>
+
+## Adding a staff member
+
+<Steps>
+  <Step title="Open the add dialog">
+    Click **Agregar Personal** in the top-right corner of the staff list card. The dialog opens with an empty form and all fields reset to their defaults.
+  </Step>
+  <Step title="Enter the required fields">
+    Fill in the following required fields:
+
+    - **Nombre completo** — Full name of the staff member.
+    - **Posición** — Job title or position description.
+    - **Hotel** — Select the hotel this person is assigned to from the dropdown. The list is populated from all hotels in the system.
+    - **Email** — Work email address.
+
+    The **Agregar Empleado** button remains disabled until all four required fields are filled.
+  </Step>
+  <Step title="Fill in optional fields">
+    Optionally provide:
+
+    - **Teléfono** — Contact phone number.
+    - **Estado** — Set to `active` or `inactive`. Defaults to `active`.
+    - **Fecha de contratación** — Hire date. Defaults to today's date.
+  </Step>
+  <Step title="Submit the form">
+    Click **Agregar Empleado**. The new record is added to the staff list immediately and persisted to local storage. The `hotelName` is resolved automatically from the selected hotel.
+  </Step>
+</Steps>
+
+## Editing a staff member
+
+Click the pencil icon in the **Acciones** column of any row. The same dialog opens pre-filled with the staff member's current data. Edit any field and click **Actualizar Empleado** to save. The `hotelName` is re-resolved from the selected hotel on every save.
+
+## Deleting a staff member
+
+Click the trash icon in the **Acciones** column. A confirmation dialog asks you to confirm the deletion. Click **OK** to remove the record permanently. This action cannot be undone.
+
+<Warning>
+  Deleting a staff member removes them from the system immediately. There is no way to recover a deleted record. Verify you have selected the correct person before confirming.
+</Warning>
+
+## Related pages
+
+<Columns cols={2}>
+  <Card title="Roles and permissions" icon="shield" href="/admin/roles-and-permissions">
+    Understand the difference between `admin`, `staff`, and `customer` roles and which routes each role can access.
+  </Card>
+  <Card title="Hotel management" icon="building" href="/admin/hotel-management">
+    Create and configure the hotel properties that staff members are assigned to.
+  </Card>
+  <Card title="Booking management" icon="calendar-check" href="/admin/booking-management">
+    Manage guest reservations, check-ins, check-outs, and payment statuses.
+  </Card>
+  <Card title="Reports" icon="chart-bar" href="/admin/reports">
+    View revenue, occupancy, and booking analytics across all hotels.
+  </Card>
+</Columns>

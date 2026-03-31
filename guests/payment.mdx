@@ -1,0 +1,83 @@
+---
+title: "Payment"
+description: "Review your booking and confirm payment"
+---
+
+The payment page shows a full summary of your booking alongside a payment form. Review the details, choose a payment method, and confirm to complete your reservation.
+
+<Note>
+  ViniHotel uses a simulated payment flow. No real card is charged and no actual financial transaction takes place. Entering any card details on this page is safe — they are not stored or transmitted to a payment processor.
+</Note>
+
+## Booking summary
+
+A sticky summary panel on the left shows:
+
+- **Hotel name** and **room name**
+- **Check-in** and **check-out** dates
+- **Number of guests**
+- **Subtotal** — the room price × number of nights calculated in the booking dialog
+- **Taxes (16%)** — automatically added to the subtotal
+- **Total** — subtotal + 16% tax
+
+For example, a $450 subtotal results in $72.00 in taxes and a total of $522.00.
+
+The summary also notes that free cancellation is available up to 48 hours before check-in.
+
+## Payment methods
+
+Choose one of three methods:
+
+<AccordionGroup>
+  <Accordion title="Debit card">
+    Fill in the following fields:
+
+    - **Card number** — up to 19 characters (for example, 1234 5678 9012 3456)
+    - **Cardholder name** — as it appears on the card
+    - **Expiry date** — in MM/AA format
+    - **CVV** — 3 or 4 digits
+    - **Billing address** — street, number, city, country (optional)
+
+    The card number, cardholder name, expiry date, and CVV must all be filled before you can confirm payment. Billing address is optional.
+  </Accordion>
+
+  <Accordion title="Bank transfer">
+    Simulated bank details are shown:
+
+    - **Bank:** Banco ViniHotel
+    - **Account:** 1234567890
+    - **CLABE:** 123456789012345678
+    - **Reference:** your guest email address
+
+    The booking note states that the reservation will be confirmed once payment is received.
+  </Accordion>
+
+  <Accordion title="QR code">
+    A QR code placeholder is displayed with the total amount. After scanning with your banking app and completing the payment externally, return to the page and click **Confirm and complete with QR** to finalize the booking.
+  </Accordion>
+</AccordionGroup>
+
+## Pre-payment review
+
+Before confirming, a review card lists the hotel name, room name, stay dates, and final total. You must check the box to accept the terms and conditions and privacy policy before the confirmation button becomes active.
+
+## Confirming payment
+
+Click **Confirm and Pay $[total]** (or **Confirm and complete with QR** if paying by QR) to finalize the booking.
+
+When payment is confirmed:
+
+- A new booking record is created with **status: confirmed** and **payment status: paid**.
+- An invoice is automatically generated with the 16% tax applied and becomes accessible from [My Bookings](/guests/my-bookings) and [Invoices](/guests/invoices).
+- You are redirected to the booking confirmation page, which shows your confirmation number, hotel and room details, stay dates, guest information, and important check-in notes (check-in from 15:00, check-out by 12:00, bring a valid ID).
+
+## After payment
+
+<Columns cols={2}>
+  <Card title="My Bookings" icon="calendar-check" href="/guests/my-bookings">
+    View all your reservations, check their status, and cancel upcoming bookings.
+  </Card>
+  <Card title="Invoices" icon="file-invoice" href="/guests/invoices">
+    Access and download invoices for every confirmed booking.
+  </Card>
+</Columns>

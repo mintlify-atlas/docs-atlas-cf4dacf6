@@ -1,0 +1,73 @@
+---
+title: "My Bookings"
+description: "View and manage all your hotel reservations"
+---
+
+The **My Bookings** page (`/my-bookings`) shows all reservations associated with your account, organized by whether they are currently active, upcoming, or in the past. Bookings are filtered by your account email, so you only see reservations made with your credentials.
+
+## Page overview
+
+At the top of the page, three summary cards give you a quick count of your reservations:
+
+- **Total de Reservas** — total number of reservations across all statuses
+- **Próximas** — reservations where the check-in date is in the future
+- **Completadas** — reservations where the check-out date has already passed
+
+Below the summary, bookings are grouped into three sections: **Estancia Actual** (current stay), **Próximas Reservas** (upcoming), and **Historial de Reservas** (past). Sections only appear when they contain at least one booking.
+
+## Booking card details
+
+Each booking card shows:
+
+- Hotel name
+- Room name
+- Check-in and check-out dates
+- Number of guests
+- Total price
+- Booking status
+- Payment status
+
+## Booking statuses
+
+| Status | Meaning |
+|---|---|
+| `confirmed` | Reservation is accepted and payment has been collected. |
+| `pending` | Reservation is awaiting confirmation or payment. |
+| `checked-in` | Guest has checked in — the stay is currently in progress. |
+| `completed` | Stay is finished — check-out date has passed. |
+| `cancelled` | Reservation was cancelled. Payment is marked as refunded. |
+
+## Payment statuses
+
+| Status | Meaning |
+|---|---|
+| `paid` | Payment was successfully collected. |
+| `pending` | Payment has not yet been processed. |
+| `refunded` | Payment was returned, typically after a cancellation. |
+
+## Cancelling a booking
+
+You can cancel an upcoming reservation directly from the My Bookings page. A **Cancelar Reserva** button appears on each card in the **Próximas Reservas** section.
+
+<Warning>
+  Cancellations cannot be undone. When you cancel a booking, its status is immediately set to `cancelled` and the payment status changes to `refunded`. There is no way to reverse this action from the guest-facing interface.
+</Warning>
+
+To cancel a reservation:
+
+1. Locate the booking in the **Próximas Reservas** section.
+2. Click **Cancelar Reserva** at the bottom of the booking card.
+3. Confirm the cancellation in the confirmation dialog.
+
+The booking status updates to `cancelled` and the payment status updates to `refunded` immediately.
+
+## Related pages
+
+<Columns cols={2}>
+  <Card title="Invoices" icon="file-text" href="/guests/invoices">
+    View the invoices generated automatically for each confirmed booking.
+  </Card>
+  <Card title="Making a booking" icon="calendar-plus" href="/guests/making-a-booking">
+    Learn how to reserve a room through the booking and payment flow.
+  </Card>
+</Columns>

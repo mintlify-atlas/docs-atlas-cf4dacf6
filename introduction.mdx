@@ -1,0 +1,76 @@
+---
+title: "Introduction"
+description: "What ViniHotel is and how it works"
+---
+
+ViniHotel is a hotel booking and management platform that serves two distinct audiences: guests who want to discover and reserve hotel rooms, and hotel teams who need tools to manage properties, bookings, housekeeping, and reporting — all in one place.
+
+## Two audiences, one platform
+
+**Guests** browse a curated list of hotels, filter by their preferences, view room details, and complete bookings in a few steps. After booking, they can track all their reservations and download invoices from their account.
+
+**Staff and admins** get role-gated dashboards for managing hotel listings, handling bookings, coordinating housekeeping, and reviewing operational reports.
+
+<Info>
+  Every ViniHotel session is persisted in `localStorage` under the key `vinihotel_user`. Your login survives page refreshes and browser restarts — you stay signed in until you explicitly log out.
+</Info>
+
+## User roles
+
+ViniHotel has three roles. The role is assigned at registration (new registrations default to **customer**) and determines which pages and actions are available.
+
+| Role | What they can access |
+|------|----------------------|
+| **customer** | Home page, hotel detail and booking, payment, booking confirmation, my bookings, profile |
+| **staff** | Everything customers can access, plus booking management (`/bookings`) and housekeeping (`/housekeeping`) |
+| **admin** | Everything staff can access, plus staff management and reports |
+
+<Note>
+  Role-protected routes redirect unauthenticated users to `/login`. Staff and admin pages are hidden from customers even if accessed by direct URL.
+</Note>
+
+## Key capabilities
+
+<CardGroup cols={2}>
+  <Card title="Search and filter hotels" icon="magnifying-glass" href="/guests/browsing-hotels">
+    Find hotels by name, location, price range, room type, and amenities with real-time filtering and sorting.
+  </Card>
+  <Card title="Room booking flow" icon="bed" href="/guests/making-a-booking">
+    Select a room, set check-in and check-out dates, specify guest count, then confirm and pay in minutes.
+  </Card>
+  <Card title="My bookings and invoices" icon="file-invoice" href="/guests/my-bookings">
+    View all past and upcoming reservations. Each confirmed booking generates an invoice with 16% tax applied automatically.
+  </Card>
+  <Card title="Housekeeping management" icon="broom" href="/admin/housekeeping">
+    Track room statuses — available, occupied, cleaning, or maintenance — and assign tasks to housekeeping staff.
+  </Card>
+  <Card title="Booking management" icon="calendar-check" href="/admin/booking-management">
+    Check guests in and out, update booking statuses, and track payment state across all properties.
+  </Card>
+  <Card title="Reports" icon="chart-bar" href="/admin/reports">
+    Revenue totals, occupancy rates, monthly trends, and per-hotel breakdowns. Accessible to admins only.
+  </Card>
+</CardGroup>
+
+## How sessions work
+
+When you sign in or register, your user data (name, email, role, and profile details) is saved to `localStorage`. This means:
+
+- Refreshing the page keeps you signed in.
+- Opening a new tab in the same browser keeps you signed in.
+- Clearing browser storage or clicking **Log out** ends the session.
+
+<Tip>
+  If you are testing the platform in multiple roles at once, use separate browser profiles or incognito windows — each maintains its own `localStorage`.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Create an account and make your first booking in under 5 minutes.
+  </Card>
+  <Card title="Roles and permissions" icon="shield-halved" href="/admin/roles-and-permissions">
+    Detailed breakdown of what each role can see and do across the platform.
+  </Card>
+</CardGroup>

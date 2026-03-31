@@ -1,0 +1,143 @@
+---
+title: "Booking Management"
+description: "View, manage, and update the status of all guest bookings"
+---
+
+The Booking Management page (`/bookings`) is accessible to users with the **staff** or **admin** role. It provides a full view of every booking across all hotels and surfaces the tools needed to process check-ins, check-outs, status changes, and manual bookings.
+
+## Overview dashboard
+
+Five summary cards at the top of the page display live counts of bookings by status:
+
+| Card | Status | Color |
+|---|---|---|
+| Total | All bookings | Gray |
+| Confirmed | `confirmed` | Blue |
+| In progress | `checked-in` | Green |
+| Pending | `pending` | Yellow |
+| Cancelled | `cancelled` | Red |
+
+## Viewing all bookings
+
+`getAllBookings()` returns every booking stored in `localStorage` (`vinihotel_bookings`), regardless of which guest created it. Staff and admins see the complete list — not just their own bookings.
+
+Bookings are organized into five tabs:
+
+- **Confirmed** — reservation accepted, guest has not yet arrived
+- **In progress** — guest has checked in
+- **Pending** — reservation awaiting confirmation
+- **Completed** — guest has checked out
+- **Cancelled** — booking was cancelled
+
+Each booking card shows: guest name, guest email, booking ID (last 8 characters), total price, payment status, hotel name, room name, check-in and check-out dates, and guest count.
+
+## Searching and filtering
+
+Use the search bar and status dropdown together to narrow the booking list:
+
+- **Search** — matches against guest name, guest email, hotel name, or booking ID
+- **Status filter** — limits the visible tabs to a single status (`confirmed`, `checked-in`, `pending`, `completed`, `cancelled`, or all)
+
+Both filters apply simultaneously across all tabs.
+
+## Booking status transitions
+
+The table below shows which status transitions are possible and how they are triggered:
+
+| From | To | How |
+|---|---|---|
+| `pending` | `confirmed` | Edit booking → change status |
+| `confirmed` | `checked-in` | Check In button on booking card |
+| `confirmed` | `cancelled` | Edit booking → change status, or Cancel action |
+| `checked-in` | `completed` | Check Out button on booking card |
+| Any | `cancelled` | Edit booking → change status |
+| Any | Any | Edit booking → Status dropdown |
+
+## Check-in workflow
+
+The **Check In** button is shown only on booking cards with status `confirmed`.
+
+<Steps>
+  <Step title="Find the confirmed booking">
+    Navigate to the **Confirmed** tab. Locate the guest's booking by name, email, or ID using the search bar.
+  </Step>
+  <Step title="Initiate check-in">
+    Click the **Check-in** button on the booking card. No confirmation dialog is shown — the action is immediate.
+  </Step>
+  <Step title="Verify the status change">
+    The booking moves from the Confirmed tab to the **In progress** tab. The booking's `status` is updated to `checked-in` and its `roomStatus` is set to `occupied`.
+  </Step>
+</Steps>
+
+<Note>
+  Check-in automatically sets the booking's `roomStatus` field to `"occupied"`. This value is visible in the Housekeeping panel, reflecting that the room is currently in use.
+</Note>
+
+## Check-out workflow
+
+The **Check Out** button is shown only on booking cards with status `checked-in`.
+
+<Steps>
+  <Step title="Find the in-progress booking">
+    Navigate to the **In progress** tab. Locate the guest's booking.
+  </Step>
+  <Step title="Initiate check-out">
+    Click the **Check-out** button on the booking card. The action is immediate.
+  </Step>
+  <Step title="Verify the status change">
+    The booking moves to the **Completed** tab. The booking's `status` is updated to `completed` and its `roomStatus` is set to `cleaning`.
+  </Step>
+</Steps>
+
+<Note>
+  Check-out automatically sets the booking's `roomStatus` to `"cleaning"`, signalling to housekeeping staff that the room needs to be serviced before it can be marked available again. See [Housekeeping](/admin/housekeeping) for how to update room statuses.
+</Note>
+
+## Updating booking status manually
+
+To change any booking's status outside of the check-in/check-out flow:
+
+1. Click the **Editar** button on any booking card.
+2. In the edit dialog, use the **Status** dropdown to select the target status: `Confirmed`, `In progress`, `Pending`, `Completed`, or `Cancelled`.
+3. Optionally update check-in date, check-out date, and guest count in the same dialog.
+4. Click **Guardar Cambios**.
+
+## Updating payment status
+
+Payment status (`paid`, `pending`, `refunded`) can be updated via `updatePaymentStatus()`. When a booking is cancelled via `cancelBooking()`, the payment status is automatically changed to `refunded`.
+
+| Payment status | Meaning |
+|---|---|
+| `paid` | Payment collected |
+| `pending` | Payment not yet received |
+| `refunded` | Payment returned to guest |
+
+## Creating a manual booking
+
+Staff can create bookings directly on behalf of guests without going through the guest booking flow.
+
+Click **Nueva Reserva** to open the manual booking form. Fill in all fields:
+
+| Field | Required | Notes |
+|---|---|---|
+| Guest name | Yes | Full name of the guest |
+| Email | Yes | Guest's email address |
+| Hotel | Yes | Hotel name (free text) |
+| Room | Yes | Room name (free text) |
+| Check-in date | Yes | Date picker |
+| Check-out date | Yes | Date picker |
+| Guests | Yes | Number of guests (minimum 1) |
+| Total price | Yes | Numeric, supports decimals |
+
+Click **Crear Reserva** to save. The booking is created with status `confirmed` and payment status `paid`. An invoice is generated automatically.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Housekeeping" icon="sparkles" href="/admin/housekeeping">
+    Monitor and update room statuses that change automatically during check-in and check-out.
+  </Card>
+  <Card title="Roles and permissions" icon="shield" href="/admin/roles-and-permissions">
+    Learn which roles can access the Booking Management page.
+  </Card>
+</CardGroup>

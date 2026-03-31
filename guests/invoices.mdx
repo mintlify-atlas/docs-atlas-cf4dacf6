@@ -1,0 +1,75 @@
+---
+title: "Invoices"
+description: "View and understand your booking invoices"
+---
+
+ViniHotel generates an invoice automatically every time a booking is confirmed. Invoices are stored in your browser's local storage alongside your booking data.
+
+<Note>
+  A 16% tax rate is applied to all bookings. This is calculated on the booking subtotal and added to arrive at the invoice total.
+</Note>
+
+## Accessing your invoices
+
+You can view invoices from two places:
+
+- **My Bookings page** — not applicable; invoice access is through the profile page and the profile invoices tab.
+- **Your Account page** (`/profile`) — open the **Facturas** tab to see a list of all invoices for your account. Click **Ver Factura** on any row to open the full invoice detail view.
+
+## Invoice fields
+
+Each invoice contains the following information:
+
+| Field | Description |
+|---|---|
+| Invoice ID | Unique identifier for the invoice (last 8 characters shown in the UI). |
+| Booking ID | The reservation this invoice is linked to. |
+| Hotel name | Name of the hotel where the stay took place. |
+| Room name | Name of the room that was booked. |
+| Check-in | Arrival date. |
+| Check-out | Departure date. |
+| Subtotal | The total booking price before tax and additional charges. |
+| Taxes | 16% of the subtotal. |
+| Additional charges | Any extra charges added to the booking (for example, room service). Each charge has a description and an amount. |
+| Total | Subtotal + taxes + sum of any additional charges. |
+| Payment method | Always shown as **Tarjeta de crédito**. |
+| Payment status | One of `paid`, `pending`, or `refunded`. |
+| Issued date | The date and time the invoice was created. |
+
+## Invoice total calculation
+
+The total is calculated as follows:
+
+```
+total = subtotal + (subtotal × 0.16) + additional charges
+```
+
+For example, if your room costs **$500.00** for the stay with no additional charges:
+
+| Line item | Amount |
+|---|---|
+| Subtotal | $500.00 |
+| Taxes (16%) | $80.00 |
+| Additional charges | $0.00 |
+| **Total** | **$580.00** |
+
+If additional charges are present, each is listed individually with a description and amount, and their sum is added to the total after tax.
+
+## Payment status on invoices
+
+The invoice payment status mirrors the booking payment status at the time the invoice was created:
+
+- **Paid** — payment was collected successfully at the time of booking.
+- **Pending** — payment has not yet been processed.
+- **Refunded** — the booking was cancelled and the payment was returned.
+
+## Related pages
+
+<Columns cols={2}>
+  <Card title="Your Account" icon="user" href="/guests/account">
+    Access the Facturas tab on your profile page to view all your invoices.
+  </Card>
+  <Card title="My Bookings" icon="calendar" href="/guests/my-bookings">
+    View and manage the reservations that generated your invoices.
+  </Card>
+</Columns>

@@ -1,0 +1,113 @@
+---
+title: "Hotel Management"
+description: "Add, edit, and remove hotels and rooms from the platform"
+---
+
+The Hotel Management page (`/hotels`) is accessible to **admin** users only. It provides full CRUD control over every hotel and room in the ViniHotel platform. All changes are persisted to `localStorage` under the key `vinihotel_hotels` and `vinihotel_rooms`.
+
+## Overview dashboard
+
+At the top of the page, three summary cards give a live snapshot of the hotel catalogue:
+
+| Card | What it shows |
+|---|---|
+| Total hotels | Count of all hotels currently stored |
+| Average rating | Mean star rating across all hotels |
+| Locations | Number of unique locations |
+
+## Hotel list and search
+
+Below the summary, a full hotel catalogue is displayed as a grid of cards. Each card shows the hotel image, name, star rating, location, description excerpt, and up to three amenity badges (with an overflow counter for the rest).
+
+Use the search bar to filter hotels in real time. The search matches against the hotel **name**, **location**, and **description** simultaneously.
+
+## Adding a hotel
+
+<Steps>
+  <Step title="Open the add hotel dialog">
+    Click the **Agregar Hotel** button in the top-right corner of the hotel list. The form dialog opens.
+  </Step>
+  <Step title="Fill in the required fields">
+    Three fields are required before the form can be submitted:
+
+    - **Hotel name** — e.g., `Gran Hotel Royal Palace`
+    - **Location** — e.g., `Madrid, España`
+    - **Description** — a free-text description of the property
+
+    The submit button remains disabled until all three are populated.
+  </Step>
+  <Step title="Fill in the optional fields">
+    - **Image URL** — a publicly accessible image. If left blank, a default hotel image is used automatically.
+    - **Rating** — a decimal value from 1 to 5 (step 0.1). Defaults to `4.5`.
+    - **Amenities** — type an amenity (e.g., `WiFi Gratis`, `Spa`, `Piscina`) and click the **+** button or press **Enter** to add it. Added amenities appear as badges below the input. Click any badge to remove it.
+  </Step>
+  <Step title="Save the hotel">
+    Click **Agregar Hotel**. The hotel is added to the list immediately and saved to `localStorage`.
+  </Step>
+</Steps>
+
+## Editing a hotel
+
+Click the **Editar** button on any hotel card to open the same dialog pre-filled with the hotel's current data. Edit any field and click **Actualizar Hotel** to save. All fields — name, location, description, image URL, rating, and amenities — can be changed.
+
+## Deleting a hotel
+
+Click the **Eliminar** button on a hotel card. A browser confirmation dialog appears asking you to confirm the deletion. Confirming removes the hotel immediately.
+
+<Warning>
+  Deleted hotels cannot be recovered. There is no undo. Removing a hotel does not automatically remove its associated rooms from `localStorage` — orphaned rooms may remain in the `vinihotel_rooms` key.
+</Warning>
+
+## Room management
+
+Each hotel can have multiple rooms managed from within the Hotel Management page. Rooms are stored in `localStorage` under `vinihotel_rooms` and linked to their hotel via `hotelId`.
+
+### Room types
+
+The following room types appear in the platform's mock data and represent the standard taxonomy:
+
+| Type | Example rooms |
+|---|---|
+| Individual | Habitación Estándar, Habitación Business, Habitación Desierto Premium |
+| Doble | Habitación Deluxe, Habitación Vista Mar, Habitación Designer, Habitación Montaña |
+| Suite | Suite Ejecutiva, Suite Presidencial, Loft Suite, Suite Palacio |
+
+### Adding a room
+
+<Steps>
+  <Step title="Navigate to the target hotel">
+    Locate the hotel in the hotel list to which you want to add a room.
+  </Step>
+  <Step title="Open the add room form">
+    Click the room management action for that hotel to open the add-room dialog.
+  </Step>
+  <Step title="Fill in the room fields">
+    Complete the room form fields:
+
+    - **Name** — display name shown to guests (e.g., `Suite Ejecutiva`)
+    - **Type** — room category: `Individual`, `Doble`, or `Suite`
+    - **Price** — nightly rate in USD (numeric)
+    - **Capacity** — maximum number of guests (numeric)
+    - **Available** — number of available units of this room type
+    - **Image URL** — optional; a default room image is used if omitted
+    - **Amenities** — add individual amenity tags (e.g., `Cama King`, `WiFi`, `Minibar`)
+  </Step>
+  <Step title="Save the room">
+    Submit the form. The room is added to the hotel's room list and saved to `localStorage` immediately.
+  </Step>
+</Steps>
+
+<Note>
+  The `available` field controls how many bookable units guests see on the public hotel detail page. Setting it to `0` effectively makes the room type unavailable for new bookings.
+</Note>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Housekeeping" icon="sparkles" href="/admin/housekeeping">
+    Update room cleaning and maintenance statuses, and add new rooms directly from the housekeeping panel.
+  </Card>
+  <Card title="Booking Management" icon="calendar" href="/admin/booking-management">
+    View and manage all guest reservations, including check-in and check-out operations.
+  </Card>
+</CardGroup>

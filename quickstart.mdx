@@ -1,80 +1,98 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Create an account and make your first booking in under 5 minutes"
 ---
 
-## Get started in three steps
+This guide walks you through the complete guest booking flow — from creating an account to seeing your booking confirmation.
 
-Get your documentation site running locally and make your first customization.
+## Make your first booking
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Open the app and go to /register">
+    Navigate to the registration page at `/register`. You can also reach it by clicking **Register** on the login page.
+  </Step>
+  <Step title="Fill in your details">
+    Enter your **name**, **email address**, and **password**. These three fields are required.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    Phone number, address, and date of birth are optional — you can add them later from your profile at `/profile`.
+  </Step>
+  <Step title="You are signed in automatically">
+    ViniHotel creates your account with the **customer** role and signs you in immediately. There is no separate email verification step.
 
-### Step 2: Deploy your changes
+    <Note>
+      Your session is saved to `localStorage`. You stay signed in across page refreshes until you click **Log out**.
+    </Note>
+  </Step>
+  <Step title="Browse hotels on the home page">
+    The home page at `/` displays a grid of hotel cards. Use the search bar to filter by hotel name or location, and use the sort controls to order results by rating, price (low to high), or price (high to low).
+  </Step>
+  <Step title="Open a hotel's detail page">
+    Click any hotel card, or click **Ver detalles** on the card, to open the hotel detail page at `/hotel/:id`.
+  </Step>
+  <Step title="Browse available rooms">
+    The hotel detail page lists all available rooms. Each room shows its type, nightly price, capacity (number of guests), and amenities.
+  </Step>
+  <Step title="Start your booking">
+    Click **Reservar** on the room you want to book. A booking form appears where you fill in:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    - **Check-in date**
+    - **Check-out date**
+    - **Number of guests**
+    - **Guest name**
+    - **Guest email**
+  </Step>
+  <Step title="Confirm the reservation">
+    Click **Confirmar Reserva**. You are taken to the payment page at `/payment`.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    <Tip>
+      The total is calculated automatically based on the nightly rate and the number of nights between your check-in and check-out dates.
+    </Tip>
+  </Step>
+  <Step title="Complete payment">
+    The payment page shows a summary of your booking — hotel, room, dates, number of guests, and the total amount due (including 16% tax). Review the details and confirm payment.
+  </Step>
+  <Step title="View your booking confirmation">
+    After payment, you are redirected to `/booking-confirmation` with a full summary of your reservation and a generated invoice.
+  </Step>
+  <Step title="Manage your bookings">
+    All your reservations are accessible at `/my-bookings`. From there you can view booking details, check status, and access invoices.
+  </Step>
+</Steps>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+## Sign in with a test account
 
-### Step 3: Go live
+If you want to explore the platform without registering, use one of the built-in test accounts:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+| Role | Email | Password | Name |
+|------|-------|----------|------|
+| Customer | `cliente@ejemplo.com` | `cliente123` | Carlos Mendoza |
+| Customer | `maria@ejemplo.com` | `maria123` | María García |
+| Staff | `staff@vinihotel.com` | `staff123` | Ana Rodríguez |
+| Staff | `recepcion@vinihotel.com` | `recepcion123` | Luis Martínez |
+| Admin | `admin@vinihotel.com` | `admin123` | Roberto Administrador |
+| Admin | `gerente@vinihotel.com` | `gerente123` | Sofia Gerente |
+
+<Note>
+  Test accounts come pre-loaded and cannot be deleted. Changes you make to a test account's profile are saved to `localStorage` for that browser session.
+</Note>
+
+<Tip>
+  Use the **admin** test account to explore the full platform — reports, staff management, hotel management, housekeeping, and all booking operations are available.
+</Tip>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Browsing hotels" icon="hotel" href="/guests/browsing-hotels">
+    Learn how search, filters, and sorting work in detail.
+  </Card>
+  <Card title="Making a booking" icon="bed" href="/guests/making-a-booking">
+    Full breakdown of the booking form, date rules, and guest limits.
+  </Card>
+  <Card title="My bookings" icon="calendar-check" href="/guests/my-bookings">
+    View, track, and manage your reservations after booking.
+  </Card>
+  <Card title="Roles and permissions" icon="shield-halved" href="/admin/roles-and-permissions">
+    Understand the difference between customer, staff, and admin access.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

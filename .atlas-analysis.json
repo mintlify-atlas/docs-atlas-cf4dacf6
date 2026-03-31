@@ -1,0 +1,97 @@
+{
+  "projectType": "saas",
+  "projectName": "ViniHotel",
+  "projectDescription": "A full-stack hotel booking and management platform with guest-facing search and reservations, plus staff and admin dashboards for operations.",
+  "theme": "almond",
+  "primaryColor": "#f76040",
+  "lightColor": "#13c5be",
+  "darkColor": "#a35cfb",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guest Guide",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Booking Hotels",
+            "pages": [
+              "guests/browsing-hotels",
+              "guests/hotel-detail",
+              "guests/making-a-booking",
+              "guests/payment"
+            ]
+          },
+          {
+            "group": "Your Account",
+            "pages": [
+              "guests/account",
+              "guests/my-bookings",
+              "guests/invoices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Staff & Admin",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "admin/roles-and-permissions",
+              "admin/test-accounts"
+            ]
+          },
+          {
+            "group": "Hotel Operations",
+            "pages": [
+              "admin/hotel-management",
+              "admin/booking-management",
+              "admin/housekeeping"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "admin/staff-management",
+              "admin/reports"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Hotel search with filters by price, room type, and amenities",
+    "Room booking with check-in/check-out date selection",
+    "Payment flow with automatic invoice generation (16% tax)",
+    "Guest account management with booking history",
+    "Role-based access control (customer, staff, admin)",
+    "Staff booking management with check-in/check-out actions",
+    "Housekeeping dashboard with room status tracking",
+    "Admin reports with revenue, occupancy, and booking analytics",
+    "Hotel and room CRUD management for admins",
+    "Staff member management across multiple hotels"
+  ],
+  "publicApiSurface": [
+    "AuthContext: login(email, password), register(data), logout(), updateProfile(updates)",
+    "BookingContext: addBooking(), getUserBookings(), getAllBookings(), cancelBooking(id), checkIn(id), checkOut(id), createInvoice(booking)",
+    "Route /: Home — hotel listing and search",
+    "Route /hotel/:id: HotelDetail — room selection and booking form",
+    "Route /payment: Payment — booking payment confirmation",
+    "Route /booking-confirmation: BookingConfirmation — post-payment summary",
+    "Route /my-bookings: MyBookings — guest booking history and invoices",
+    "Route /profile: UserProfile — account settings",
+    "Route /staff: StaffManagement (admin only)",
+    "Route /hotels: HotelManagement (admin only)",
+    "Route /bookings: BookingManagement (staff/admin)",
+    "Route /housekeeping: Housekeeping (staff/admin)",
+    "Route /reports: Reports (admin only)",
+    "Types: Hotel, Room, Booking, Invoice, StaffMember, User, RoomStatus, CleaningTask"
+  ]
+}
